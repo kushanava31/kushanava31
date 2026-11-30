@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-portrait-light-v4.svg">
-  <img src="assets/profile-portrait-dark-v4.svg" width="100%" alt="Animated point-cloud portrait of Kushanava Ghosh with AI, machine learning and full-stack system information">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-portrait-light-v5.svg">
+  <img src="assets/profile-portrait-dark-v5.svg" width="100%" alt="Animated point-cloud portrait of Kushanava Ghosh with AI, machine learning and full-stack system information">
 </picture>
 
 <br>

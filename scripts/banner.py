@@ -12,7 +12,7 @@ def make_banner(mode):
     surface = '#101c30' if dark else '#edf3f8'
     line = '#23344f' if dark else '#cbd7e1'
     fg = '#dde7f5' if dark else '#172033'
-    muted = '#8d9cb4' if dark else '#64748b'
+    muted = '#a8b8d0' if dark else '#52627a'
     cyan = '#22d3ee' if dark else '#087e96'
     purple = '#b4a1f5' if dark else '#65509c'
     green = '#20d9a3' if dark else '#07835e'
@@ -57,38 +57,38 @@ def make_banner(mode):
     points = json.loads(Path(__file__).with_name('portrait.json').read_text())
     rng = random.Random(31)
     parts.append(f'<g clip-path="url(#portrait-clip)" fill="{purple}"><g transform="translate(67 150) scale(1.28)">')
-    for x,y,r in points:
+    for point in points:
+        x,y,r = point[:3]
+        opacity = point[3] if len(point)>3 else 1
         dx,dy = rng.randrange(-80,81),rng.randrange(-90,91)
-        parts.append(f'<circle class="point" cx="{x}" cy="{y}" r="{r}" style="--dx:{dx}px;--dy:{dy}px"/>')
+        parts.append(f'<g opacity="{opacity}"><circle class="point" cx="{x}" cy="{y}" r="{r}" style="--dx:{dx}px;--dy:{dy}px"/></g>')
     parts.append('</g>')
     parts.append('<rect class="scan" x="48" y="140" width="380" height="2" fill="url(#scan)"/>')
     parts.append('</g>')
     parts.append(t(48,563,f'PTS {len(points):05d} · PORTRAIT / ASSEMBLY',9,muted))
     rows = [
         ('Subject','Kushanava Ghosh'),
-        ('Focus','AI · Machine Learning · Full-Stack'),
+        ('Focus','AI · ML · Full-Stack'),
         ('Status','Building + Learning + Shipping'),
-        ('ToolChain','Git · GitHub · Python · TypeScript'),
-        ('Core.Lang','Python · TypeScript · JavaScript'),
-        ('Core.Frontend','React · Next.js · Tailwind'),
-        ('Core.Backend','Node.js · Express · FastAPI'),
-        ('Core.Database','MongoDB'),
-        ('Project.Health','Doctar AI'),
-        ('Project.Traffic','SignalIQ'),
-        ('Project.Learning','Personalized Difficulty Predictor'),
-        ('Grid.GitHub','github.com/kushanava31'),
-        ('Mode','Build. Learn. Iterate.'),
+        ('Languages','Python · TypeScript · JavaScript'),
+        ('Frontend','React · Next.js · Tailwind'),
+        ('Backend','Node.js · Express · FastAPI'),
+        ('Database','MongoDB'),
+        ('Health AI','Doctar AI'),
+        ('Traffic AI','SignalIQ'),
+        ('Learning AI','Difficulty Predictor'),
+        ('GitHub','@kushanava31'),
     ]
     for i,(label,value) in enumerate(rows):
-        y = 154+i*26
+        y = 160+i*34
         parts.append(f'<g class="row" style="animation-delay:{i*.045:.3f}s">')
         parts.append(f'<path d="M490 {y-3}H1128" stroke="{line}" stroke-dasharray="1 6"/>')
-        label_width = len(label)*7.3+10
-        value_width = len(value)*7.3+12
-        parts.append(f'<rect x="488" y="{y-13}" width="{label_width}" height="19" fill="{surface}"/>')
-        parts.append(f'<rect x="{1128-value_width}" y="{y-13}" width="{value_width+2}" height="19" fill="{surface}"/>')
-        parts.append(t(490,y,label,12,muted))
-        parts.append(t(1128,y,value,12,fg,'text-anchor="end" font-weight="600"'))
+        label_width = len(label)*9.1+10
+        value_width = len(value)*10.9+12
+        parts.append(f'<rect x="488" y="{y-18}" width="{label_width}" height="25" fill="{surface}"/>')
+        parts.append(f'<rect x="{1128-value_width}" y="{y-18}" width="{value_width+2}" height="25" fill="{surface}"/>')
+        parts.append(t(490,y,label,15,muted))
+        parts.append(t(1128,y,value,18,fg,'text-anchor="end" font-weight="600"'))
         parts.append('</g>')
     parts.append(f'<path d="M490 542H1128" stroke="{line}"/>')
     parts.append(f'<circle class="live" cx="493" cy="558" r="2.5" fill="{green}"/>')
