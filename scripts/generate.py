@@ -7,6 +7,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
+from banner import make_banner
 
 USER = os.environ.get('PROFILE_USER', 'kushanava31')
 OUT = Path(__file__).resolve().parents[1] / 'assets'
@@ -61,19 +62,7 @@ def main():
     }
     for mode, theme in themes.items():
         bg, fg, muted, border, accent = theme
-        banner = ''.join(f'<circle cx="{x}" cy="25" r="5" fill="{c}"/>' for x, c in [(25, '#ff5f57'), (44, '#febc2e'), (63, '#28c840')])
-        banner += text(91, 30, '~/kushanava31 / profile.sh --live', 12, muted)
-        banner += f'<path d="M1 48H899" stroke="{border}"/>'
-        banner += text(36, 88, '$ whoami', 14, accent)
-        banner += text(36, 131, 'Kushanava Ghosh', 34, fg, 'font-weight="700"')
-        banner += text(36, 164, 'AI / MACHINE LEARNING / FULL-STACK', 14, accent)
-        banner += text(36, 205, '> turning ideas into working applications', 13, muted)
-        banner += text(36, 238, '$ build --learn --iterate', 13, accent)
-        banner += f'<rect x="250" y="226" width="8" height="15" fill="{accent}"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>'
-        banner += f'<g transform="translate(753 157)" fill="none" stroke="{accent}"><circle r="72" opacity=".6"/><ellipse rx="35" ry="72" opacity=".5"/><ellipse rx="72" ry="24" opacity=".5"/><path d="M-72 0H72 M0-72V72" opacity=".4"/></g>'
-        banner += text(704, 164, '</>', 29, accent, 'font-weight="700"')
-        banner += text(36, 285, 'PYTHON  ·  TYPESCRIPT  ·  REACT  ·  NODE.JS', 11, muted)
-        (OUT / f'banner-{mode}.svg').write_text(svg(900, 310, banner, theme, 'Kushanava Ghosh — terminal profile'), encoding='utf-8')
+        (OUT / f'banner-{mode}.svg').write_text(make_banner(mode), encoding='utf-8')
 
         stats = text(24, 34, 'GitHub / by the numbers', 18, accent, 'font-weight="700"')
         values = [(len(repos), 'Public original repos'), (sum(r['stargazers_count'] for r in repos), 'Stars received'), (user['followers'], 'Followers'), (len(languages), 'Languages used')]

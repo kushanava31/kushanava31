@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img src="assets/banner-dark.svg" width="100%" alt="Kushanava Ghosh — AI, machine learning and full-stack development">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=2">
+  <img src="assets/banner-dark.svg?v=2" width="100%" alt="Animated point-cloud portrait of Kushanava Ghosh with AI, machine learning and full-stack system information">
 </picture>
 
 <br>
