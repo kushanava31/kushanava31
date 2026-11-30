@@ -62,7 +62,7 @@ def main():
     }
     for mode, theme in themes.items():
         bg, fg, muted, border, accent = theme
-        (OUT / f'banner-{mode}.svg').write_text(make_banner(mode), encoding='utf-8')
+        (OUT / f'profile-portrait-{mode}-v3.svg').write_text(make_banner(mode), encoding='utf-8')
 
         stats = text(24, 34, 'GitHub / by the numbers', 18, accent, 'font-weight="700"')
         values = [(len(repos), 'Public original repos'), (sum(r['stargazers_count'] for r in repos), 'Stars received'), (user['followers'], 'Followers'), (len(languages), 'Languages used')]
