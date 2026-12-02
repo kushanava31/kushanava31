@@ -1,6 +1,7 @@
 """Animated terminal portrait banner; generated SVG needs no external resources."""
 import json
 import random
+from collections import defaultdict
 from html import escape
 from pathlib import Path
 
@@ -57,11 +58,19 @@ def make_banner(mode):
     points = json.loads(Path(__file__).with_name('portrait.json').read_text())
     rng = random.Random(31)
     parts.append(f'<g clip-path="url(#portrait-clip)" fill="{purple}"><g transform="translate(67 150) scale(1.28)">')
+    # Batch dots into paths: dozens of animated elements instead of thousands.
+    # Rounded sub-pixel strokes retain the stippled appearance with compact SVG.
+    groups = defaultdict(list)
     for point in points:
         x,y,r = point[:3]
         opacity = point[3] if len(point)>3 else 1
+        tone = max(1, min(8, round(opacity*8)))
+        group = rng.randrange(8)
+        groups[tone,group].append(f'M{x:.1f} {y:.1f}h.1')
+    for (tone,group),commands in sorted(groups.items()):
         dx,dy = rng.randrange(-80,81),rng.randrange(-90,91)
-        parts.append(f'<g opacity="{opacity}"><circle class="point" cx="{x}" cy="{y}" r="{r}" style="--dx:{dx}px;--dy:{dy}px"/></g>')
+        path = ''.join(commands)
+        parts.append(f'<g opacity="{tone/8:g}"><path class="point" d="{path}" fill="none" stroke="{purple}" stroke-width="1.6" stroke-linecap="round" style="--dx:{dx}px;--dy:{dy}px"/></g>')
     parts.append('</g>')
     parts.append('<rect class="scan" x="48" y="140" width="380" height="2" fill="url(#scan)"/>')
     parts.append('</g>')
